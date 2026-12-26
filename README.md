@@ -1,332 +1,46 @@
-📅 Booked & Verified
+# EliteBook Pro · Appointment booking
 
-«A trusted appointment booking platform connecting customers with verified service providers.»
+[Open the booking app](https://verified-booking-buddy.lovable.app) · [Booking queries](src/lib/queries.ts) · [Database migrations](supabase/migrations) · [Slot tests](booking.test.mjs)
 
-Booked & Verified is a web-based appointment booking platform designed to make it easier for customers to discover trusted professionals, view their real availability, and book appointments with confidence.
+A customer can filter providers by category, location and price, choose a time and manage a booking. The important case is when two customers want the same slot at once.
 
-The platform provides separate experiences for customers, service providers, and administrators, with provider verification and secure database access built into the system.
+## What happens when two customers click Confirm?
 
-🌐 Live Demo
+The availability query hides occupied times. Two browsers can still display the same opening before either one submits. A unique database index covers the provider, date and time for every appointment whose status is different from `Cancelled`. The app maps PostgreSQL error `23505` to a prompt to pick another time.
 
-"Visit Booked & Verified" (https://verified-booking-buddy.lovable.app)
+| Action | Expected result |
+|---|---|
+| Reserve the same slot twice | Only one active reservation succeeds |
+| Change the provider, day or time | The new slot can be reserved |
+| Cancel a reservation | The slot becomes available again |
+| Mark the appointment completed | The original slot stays occupied |
 
-💻 Source Code
+Run `node --test booking.test.mjs` with Node 22.13+ to check these cases without credentials. The tests extract the index from the SQL migration and run it against an in-memory SQLite table. They cover the uniqueness rule. PostgreSQL permissions and live scheduling require a configured Supabase project.
 
-"View the GitHub Repository" (https://github.com/pavann280/booked-verified)
+## Try the app
 
----
+Sign in, browse a provider, and choose an available date and time. Check **My bookings**, cancel the appointment and revisit the same slot. The admin view depends on the role assigned to the account. The deployment link retains the original Booked & Verified name.
 
-✨ Features
+## Run locally
 
-👤 Customer Features
+The repository includes a Bun lockfile. For the npm path below, use Node.js 22.13 or later in the 22.x line, a new Supabase project and the [Supabase CLI](https://supabase.com/docs/guides/cli). Use the same Supabase project for browser and server settings. Apply the migrations in [supabase/migrations](supabase/migrations) in filename order to the empty project.
 
-- 🔐 User registration and authentication
-- 🔎 Search service providers by name, city, or service
-- ✅ Browse verified service providers
-- 👨‍💼 View detailed provider profiles
-- 📅 View available appointment slots
-- ⚡ Book appointments instantly
-- 📋 View and manage appointments
-- 📊 Customer booking dashboard
-
-🧑‍💼 Service Provider Features
-
-- 🔐 Secure provider authentication
-- 👤 Provider profile management
-- 📝 Manage provider information and listings
-- 📅 Create and manage available time slots
-- 📋 View customer appointments
-- 🗓️ Manage appointment availability
-- 📊 Provider workspace/dashboard
-
-🛡️ Administrator Features
-
-- 🔐 Secure administrator access
-- 📋 Provider verification queue
-- 🔎 Review provider information
-- ✅ Verify eligible service providers
-- 👥 Manage provider listings
-- 🛡️ Control access to protected application data
-
----
-
-🔄 How the Platform Works
-
-Customer Flow
-
-Sign Up / Sign In
-       ↓
-Browse Verified Providers
-       ↓
-View Provider Profile
-       ↓
-Check Available Time Slots
-       ↓
-Select Appointment
-       ↓
-Confirm Booking
-       ↓
-Manage Appointment
-
-Provider Flow
-
-Provider Sign In
-       ↓
-Manage Profile
-       ↓
-Set Availability
-       ↓
-Receive Bookings
-       ↓
-Manage Appointments
-
-Administrator Flow
-
-Admin Sign In
-       ↓
-View Verification Queue
-       ↓
-Review Provider
-       ↓
-Verify Provider
-       ↓
-Provider Appears in Verified Directory
-
----
-
-🛠️ Tech Stack
-
-Frontend
-
-- React
-- TypeScript
-- Vite
-- Tailwind CSS
-
-Backend & Database
-
-- Supabase
-- PostgreSQL
-- Supabase Authentication
-- Row Level Security (RLS)
-
-Development & Version Control
-
-- Git
-- GitHub
-- Lovable
-
----
-
-🏗️ Architecture
-
-The application follows a modern web application architecture:
-
-                    ┌──────────────────────┐
-                    │       Customer       │
-                    └──────────┬───────────┘
-                               │
-                               ▼
-                    ┌──────────────────────┐
-                    │    React Frontend    │
-                    │  TypeScript + Vite   │
-                    └──────────┬───────────┘
-                               │
-                               ▼
-                    ┌──────────────────────┐
-                    │       Supabase       │
-                    │ Authentication + API │
-                    └──────────┬───────────┘
-                               │
-                               ▼
-                    ┌──────────────────────┐
-                    │      PostgreSQL      │
-                    │       Database       │
-                    └──────────┬───────────┘
-                               │
-                               ▼
-                    ┌──────────────────────┐
-                    │    Row Level         │
-                    │      Security        │
-                    └──────────────────────┘
-
----
-
-📂 Project Structure
-
-booked-verified/
-│
-├── public/
-│   └── static assets
-│
-├── src/
-│   ├── components/
-│   ├── pages/
-│   ├── hooks/
-│   ├── lib/
-│   └── ...
-│
-├── supabase/
-│   └── database configuration
-│
-├── .gitignore
-├── package.json
-├── README.md
-└── ...
-
----
-
-⚙️ Run the Project Locally
-
-1. Clone the repository
-
+```bash
 git clone https://github.com/pavann280/booked-verified.git
-
-2. Open the project directory
-
 cd booked-verified
-
-3. Install dependencies
-
-npm install
-
-4. Configure environment variables
-
-Create a ".env" file in the root directory.
-
-Add the required Supabase configuration:
-
-VITE_SUPABASE_PROJECT_ID=your_project_id
-VITE_SUPABASE_URL=your_supabase_url
-VITE_SUPABASE_PUBLISHABLE_KEY=your_publishable_key
-
-«Never commit private service-role keys, API secret keys, passwords, or other sensitive credentials to GitHub.»
-
-5. Start the development server
-
+npm install --no-package-lock
 npm run dev
+```
 
-The application will be available at the local URL shown in your terminal.
+Before starting the server, provide these variables in your local environment. Keep local credentials out of Git.
 
----
+| Where | Variables |
+|---|---|
+| Browser | `VITE_SUPABASE_URL`, `VITE_SUPABASE_PUBLISHABLE_KEY` |
+| Server | `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY` |
 
-🔐 Security
+Run `npx tsc --noEmit` and `npm run build` to check types and the production bundle.
 
-Security is an important part of the application.
+Configure sign-in redirects in Supabase Auth. To verify the full booking flow, open the same slot in two separate signed-in sessions before submitting. Check that the second customer gets a conflict message and that only one active appointment remains.
 
-The project uses:
-
-- Supabase Authentication
-- PostgreSQL
-- Row Level Security (RLS)
-- Protected application data
-- Role-based access to different application areas
-- Environment variables for configuration
-
-The database access policies are designed to prevent unauthorized users from accessing protected application data.
-
----
-
-📸 Application Screenshots
-
-🏠 Homepage
-
-The homepage provides users with an introduction to the platform and allows them to discover verified service providers.
-
-👨‍💼 Provider Directory
-
-Customers can browse verified providers and search for professionals based on available information.
-
-👤 Provider Profile
-
-Customers can view provider information and available appointment slots.
-
-📅 Appointment Booking
-
-Customers can select an available time slot and confirm an appointment.
-
-📋 Customer Dashboard
-
-Customers can view and manage their booked appointments from one place.
-
-🧑‍💼 Provider Workspace
-
-Providers can manage their profile, availability, and appointments.
-
-🛡️ Admin Verification
-
-Administrators can review providers and manage the verification process.
-
----
-
-🎯 Project Goal
-
-The goal of Booked & Verified is to create a reliable appointment-booking experience where customers can:
-
-- Discover trusted professionals
-- View verified providers
-- Check real availability
-- Book appointments easily
-- Manage bookings from one platform
-
-At the same time, service providers can manage their availability and appointments, while administrators can maintain the quality and trustworthiness of the provider directory.
-
----
-
-🚀 Future Improvements
-
-The following features can be added in future versions:
-
-- 📧 Email appointment notifications
-- 📱 SMS appointment reminders
-- ⭐ Provider ratings and reviews
-- 🔎 Advanced search and filtering
-- 📅 Google Calendar integration
-- 💳 Online payment integration
-- 📊 Advanced analytics dashboard
-- 📱 Mobile application
-- 🔔 Real-time booking notifications
-- 🤖 AI-powered provider recommendations
-- 📈 Provider performance analytics
-
----
-
-📌 Project Highlights
-
-- Full-stack appointment booking workflow
-- Separate customer, provider, and admin experiences
-- Verified provider directory
-- Real availability and appointment slots
-- Authentication and protected data
-- Supabase-backed database
-- Row Level Security
-- Responsive web interface
-- Cloud deployment
-- GitHub version control
-
----
-
-👨‍💻 Developer
-
-Pavan Kumar
-
-GitHub:
-https://github.com/pavann280
-
-Project Repository:
-https://github.com/pavann280/booked-verified
-
-Live Application:
-https://verified-booking-buddy.lovable.app
-
----
-
-⭐ Project
-
-If you find Booked & Verified interesting, feel free to explore the live application and source code.
-
-🌐 Live Demo:
-https://verified-booking-buddy.lovable.app
-
-💻 GitHub:
-https://github.com/pavann280/booked-verified
+Built with React, TanStack Query, TypeScript, Supabase and Lovable.
