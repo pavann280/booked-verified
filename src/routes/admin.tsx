@@ -28,7 +28,10 @@ export const Route = createFileRoute("/admin")({
   head: () => ({
     meta: [
       { title: "Admin dashboard | EliteBook Pro" },
-      { name: "description", content: "Business analytics and appointment management for EliteBook Pro staff." },
+      {
+        name: "description",
+        content: "Business analytics and appointment management for EliteBook Pro staff.",
+      },
       { property: "og:title", content: "Admin dashboard | EliteBook Pro" },
       { property: "og:description", content: "Track revenue, bookings and provider performance." },
     ],
@@ -47,7 +50,11 @@ function AdminPage() {
     queryFn: fetchAllAppointments,
     enabled: isAdmin,
   });
-  const { data: catalog } = useQuery({ queryKey: ["catalog"], queryFn: fetchCatalog, enabled: isAdmin });
+  const { data: catalog } = useQuery({
+    queryKey: ["catalog"],
+    queryFn: fetchCatalog,
+    enabled: isAdmin,
+  });
   const { data: names = {} } = useQuery({
     queryKey: ["profile-names", appointments.length],
     queryFn: () => fetchProfilesById([...new Set(appointments.map((a) => a.user_id))]),
@@ -196,14 +203,18 @@ function AdminPage() {
                             <Button
                               size="sm"
                               variant="outline"
-                              onClick={() => setStatusMutation.mutate({ id: a.id, next: "Completed" })}
+                              onClick={() =>
+                                setStatusMutation.mutate({ id: a.id, next: "Completed" })
+                              }
                             >
                               Complete
                             </Button>
                             <Button
                               size="sm"
                               variant="ghost"
-                              onClick={() => setStatusMutation.mutate({ id: a.id, next: "Cancelled" })}
+                              onClick={() =>
+                                setStatusMutation.mutate({ id: a.id, next: "Cancelled" })
+                              }
                             >
                               Cancel
                             </Button>

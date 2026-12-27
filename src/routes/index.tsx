@@ -138,7 +138,9 @@ function Index() {
         {isPending ? (
           <p className="py-16 text-center text-muted-foreground">Loading providers…</p>
         ) : filtered.length === 0 ? (
-          <p className="py-16 text-center text-muted-foreground">No providers match your filters.</p>
+          <p className="py-16 text-center text-muted-foreground">
+            No providers match your filters.
+          </p>
         ) : (
           <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {filtered.map((p) => (

@@ -119,7 +119,10 @@ export async function updateAppointmentStatus(id: string, status: Appointment["s
 
 export async function fetchProfilesById(ids: string[]) {
   if (ids.length === 0) return {} as Record<string, string>;
-  const { data, error } = await supabase.from("profiles").select("id, full_name, email").in("id", ids);
+  const { data, error } = await supabase
+    .from("profiles")
+    .select("id, full_name, email")
+    .in("id", ids);
   if (error) throw error;
   const map: Record<string, string> = {};
   for (const p of data ?? []) map[p.id as string] = (p.full_name as string) || (p.email as string);

@@ -13,7 +13,10 @@ export const Route = createFileRoute("/auth")({
   head: () => ({
     meta: [
       { title: "Sign in | EliteBook Pro" },
-      { name: "description", content: "Sign in or create your EliteBook Pro account to book and manage appointments." },
+      {
+        name: "description",
+        content: "Sign in or create your EliteBook Pro account to book and manage appointments.",
+      },
       { property: "og:title", content: "Sign in | EliteBook Pro" },
       { property: "og:description", content: "Access your EliteBook Pro appointments." },
     ],
@@ -84,7 +87,12 @@ function AuthPage() {
               <>
                 <div className="space-y-1.5">
                   <Label htmlFor="name">Full name</Label>
-                  <Input id="name" value={fullName} onChange={(e) => setFullName(e.target.value)} required />
+                  <Input
+                    id="name"
+                    value={fullName}
+                    onChange={(e) => setFullName(e.target.value)}
+                    required
+                  />
                 </div>
                 <div className="space-y-1.5">
                   <Label htmlFor="phone">Phone</Label>
@@ -121,7 +129,9 @@ function AuthPage() {
             className="mt-4 w-full text-sm font-semibold text-primary"
             onClick={() => setMode(mode === "register" ? "login" : "register")}
           >
-            {mode === "register" ? "Already have an account? Sign in" : "New here? Create an account"}
+            {mode === "register"
+              ? "Already have an account? Sign in"
+              : "New here? Create an account"}
           </button>
         </CardContent>
       </Card>

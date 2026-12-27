@@ -54,7 +54,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     let active = true;
     (async () => {
       const [{ data: prof }, { data: roles }] = await Promise.all([
-        supabase.from("profiles").select("id, full_name, email, phone").eq("id", userId).maybeSingle(),
+        supabase
+          .from("profiles")
+          .select("id, full_name, email, phone")
+          .eq("id", userId)
+          .maybeSingle(),
         supabase.from("user_roles").select("role").eq("user_id", userId),
       ]);
       if (!active) return;

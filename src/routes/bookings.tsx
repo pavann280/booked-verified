@@ -12,7 +12,10 @@ export const Route = createFileRoute("/bookings")({
   head: () => ({
     meta: [
       { title: "My bookings | EliteBook Pro" },
-      { name: "description", content: "View, track and cancel your upcoming service appointments." },
+      {
+        name: "description",
+        content: "View, track and cancel your upcoming service appointments.",
+      },
       { property: "og:title", content: "My bookings | EliteBook Pro" },
       { property: "og:description", content: "Track and manage every appointment you booked." },
     ],
